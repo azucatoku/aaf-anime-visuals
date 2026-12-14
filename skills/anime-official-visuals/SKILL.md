@@ -1,5 +1,6 @@
 ---
 name: anime-official-visuals
+license: MIT
 description: 일본 애니의 공식 세로 포스터와 키비주얼을 제목만으로 찾아 출처와 함께 저장한다. 한 분기의 여러 작품을 한 번에 찾을 때도 쓴다. Find official Japanese anime key visuals and posters by title with Ego Browser.
 ---
 

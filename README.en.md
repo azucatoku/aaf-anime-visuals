@@ -60,4 +60,4 @@ A public picture is not a free one. Check the terms before you use it.
 
 ---
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for development. No pictures are stored in this repository. Not affiliated with any anime studio, X or Ego Lite.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for development. The code and instructions are released under the [MIT License](LICENSE). It does not cover the pictures, which belong to their studios and distributors and are not stored here, or the titles and ids in `examples/`, which follow the [terms of the a.a.f catalogue](https://github.com/azucatoku/aaf-anime-data/blob/main/SOURCES.md). Not affiliated with any anime studio, X or Ego Lite.
