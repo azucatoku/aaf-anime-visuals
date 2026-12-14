@@ -1,6 +1,3 @@
-__pycache__/
-*.py[cod]
-.venv/
 .env*
 .DS_Store
 Thumbs.db
@@ -8,3 +5,7 @@ Thumbs.db
 examples/2026Q3/images/
 examples/2026Q3/preview/
 *.zip
+node_modules/
+photos/
+visuals/
+job*.json

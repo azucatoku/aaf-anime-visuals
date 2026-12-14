@@ -1,0 +1,4 @@
+interface:
+  display_name: "일본 애니 공식 비주얼 찾기"
+  short_description: "제목으로 공식 세로 포스터를 찾아 출처와 함께 저장"
+  default_prompt: "$anime-official-visuals 2026년 1분기 위국일기의 공식 포스터를 찾아줘."

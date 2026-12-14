@@ -1,0 +1,12 @@
+{
+  "name": "aaf-anime-visuals",
+  "description": "일본 애니 공식 비주얼 찾기 스킬",
+  "owner": { "name": "azucatoku" },
+  "plugins": [
+    {
+      "name": "aaf-anime-visuals",
+      "source": "./",
+      "description": "제목으로 공식 세로 포스터를 찾아 저장"
+    }
+  ]
+}

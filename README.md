@@ -1,39 +1,110 @@
-# a.a.f · 일본 애니 공식 비주얼 찾기
+# a.a.f Anime Visuals
 
-애니 제목으로 공식 X와 작품 사이트에서 **세로 키비주얼·티저·포스터**를 찾아 발표 근거와 이미지 링크를 함께 제공하는 AI용 스킬입니다. 일본어 검색, 공개 HTML과 브라우저 화면 대조, 작품·시즌·차수 판별, 원작 표지 제외 기준을 포함합니다.
+**한국어** · [English](README.en.md)
 
-## 다른 AI에 전달하기
+애니 제목만 말하면 AI가 **공식 포스터와 키비주얼**을 찾아, 번호가 붙은 모음 사진에서 고르고, 출처와 함께 저장합니다. 한 분기의 여러 작품을 한 번에 찾을 수 있습니다.
 
-**[통합 지침 한 파일](AI.md)** · [일반 텍스트로 열기](https://raw.githubusercontent.com/azucatoku/aaf-anime-visuals/main/AI.md)
+[Ego Lite](https://github.com/citrolabs/ego-lite) 브라우저를 AI가 대신 조작합니다. API 키도, 비밀번호를 AI에 알려줄 일도 없습니다.
 
-아래 요청에서 작품명만 바꿔 사용하세요.
+## 하는 일과 하지 않는 일
 
-> https://raw.githubusercontent.com/azucatoku/aaf-anime-visuals/main/AI.md 를 읽고 위국일기의 애니 공식 세로 키비주얼과 티저를 차수별로 찾아줘. 공식 발표와 직접 이미지 링크, 실측 해상도, 제목 유무를 한국어로 정리해 줘. 원작 표지와 축전은 제외해 줘.
+| 합니다 | 하지 않습니다 |
+|---|---|
+| 공식 사이트와 공식 X 계정을 찾아 후보를 모읍니다 | X에 글을 쓰거나 좋아요, 팔로우를 하지 않습니다 |
+| 같은 그림이 여러 크기로 있으면 가장 큰 것만 남깁니다 | 그림을 늘리거나 자르거나 고치지 않습니다 |
+| 제목 로고가 없거나 작은 그림은 더 찾아보게 합니다 | 로그인 창이나 사람 확인 창을 우회하지 않습니다 |
+| 원본과 WebP를 저장하고 출처와 크기를 기록합니다 | 이용 허락을 대신 확인하지 않습니다 |
 
-웹 접근이 없는 AI에는 위 문서를 첨부하세요. 최신 링크나 픽셀을 검증하려면 웹 또는 브라우저 접근이 필요합니다. 에이전트별 도구 이름은 사용 가능한 도구에 맞게 바꿀 수 있습니다.
+## 어떻게 찾나요
 
-## 스킬 설치와 검사
+| 단계 | 하는 일 |
+|---|---|
+| **찾기** | [a.a.f 애니 목록](https://github.com/azucatoku/aaf-anime-data)에서 작품과 공식 사이트를 확인하고, 공식 X에서 애니화 발표부터 방영 첫 달까지 올라온 키비주얼과 티저를 모읍니다 |
+| **고르기** | AI가 모음 사진을 보고 그 시즌의 제목 로고가 있는 큰 포스터를 고릅니다. 직접 번호를 골라도 됩니다 |
+| **더하기** | 마음에 드는 것이 없으면 공식 X의 나머지 사진과 발표 기사를 더 찾습니다 |
+| **저장** | 고른 그림을 저장합니다 |
 
-저장소를 받은 뒤 [anime-official-visuals](anime-official-visuals/) 폴더를 사용하는 도구의 스킬 디렉터리에 복사합니다. Codex의 기본 설치 위치는 `~/.codex/skills/anime-official-visuals/SKILL.md`입니다. 설치 없이도 통합 문서로 조사할 수 있습니다.
+> 공식 사이트가 이미 다음 시즌 그림으로 바뀐 작품이 있습니다. 그럴 가능성이 있으면 미리 알려 줍니다.
 
-선택 사항인 Python 검사기는 Python 3.10 이상을 사용합니다. 아래 명령은 저장소 최상위에서 실행합니다.
+## 준비물
 
-```sh
-python -m pip install -r requirements.txt
-python -B validation/anime-official-visuals/test_probe.py
-python anime-official-visuals/scripts/probe_images.py --page --match "154_main" "https://www.sunrise-inc.co.jp/work/detail.php?cid=154"
-python anime-official-visuals/scripts/probe_images.py "https://ikoku-anime.com/wp/wp-content/themes/ikoku_v1/assets/webp/common/index/img_kv-2.webp"
+- Windows
+- Codex나 Claude Code처럼 스킬을 설치할 수 있고 이미지를 볼 수 있는 AI
+- [Ego Lite](https://github.com/citrolabs/ego-lite)
+
+**Ego 창에서 X에 로그인해 두는 것을 권합니다.** 로그인하지 않아도 쓸 수 있지만, 큰 포스터는 대부분 공식 X에 있습니다. 이 밖에 따로 설치할 것은 없습니다.
+
+## 설치
+
+**Claude Code**에서는 대화창에 이 한 줄을 입력합니다.
+
+```text
+/plugin install aaf-anime-visuals --marketplace azucatoku/aaf-anime-visuals
 ```
 
-첫 명령은 의존성을 설치하고 두 번째 명령은 오프라인 검사를 실행합니다. 나머지 두 예시는 선라이즈의 플라네테스 포스터 경로를 찾고 위국일기 WebP 파일을 검사합니다. 2026년 12월 14일 검증에서 위국일기 홈페이지는 Python 요청에 HTTP 403을 반환했지만 이미지 직접 링크는 1695×2397로 열렸습니다. 페이지 접근에 실패하면 사용 가능한 브라우저에서 공개 근거를 확인하세요.
+**Codex를 비롯한 다른 AI**는 터미널에서 설치합니다. Node.js가 필요합니다.
 
-[브라우저 모듈](anime-official-visuals/scripts/inspect_page.mjs)은 Ego 등에서 제공하는 page 객체를 사용합니다. [실행 예시](anime-official-visuals/references/ego.md)와 [실사이트 검사](validation/anime-official-visuals/live_checks.mjs)를 참고하세요. 스킬의 입력 문서를 수정한 뒤 `python tools/build_guide.py`로 통합 문서를 갱신합니다.
+```sh
+npx skills add azucatoku/aaf-anime-visuals
+```
 
-## 검증 자료
+<details>
+<summary>파일로 직접 설치하기</summary>
 
-- [위국일기 설계와 출력 예시](anime-official-visuals-plan.md)
-- [프리렌·룩백·단다단 교차 검증](anime-official-visuals-test-report.md)
-- [구작 5편과 Crunchyroll·Apple TV 대안](구작-공식비주얼-검증.md)
-- [2026년 여름 수집 결과](examples/2026Q3/README.md) · [86편 목록](examples/2026Q3/works.csv) · [196개 공식 이미지 링크](examples/2026Q3/images.csv)
+저장소를 받아 `skills/anime-official-visuals` 폴더를 AI의 스킬 폴더로 옮깁니다.
 
-예시는 2026년 12월 14일 확인 기준입니다. 발표 링크와 파일 제공 상태는 바뀔 수 있습니다. 이미지의 공개 여부와 재사용 허가는 별도로 확인하세요.
+| AI | 옮긴 뒤의 위치 |
+|---|---|
+| Codex | `~/.codex/skills/anime-official-visuals/SKILL.md` |
+| Claude Code | `~/.claude/skills/anime-official-visuals/SKILL.md` |
+
+`~`는 내 사용자 폴더입니다. 파일 탐색기 주소창에 `%USERPROFILE%`을 입력하면 열립니다.
+
+</details>
+
+<details>
+<summary>스킬을 설치할 수 없는 채팅에서 쓰기</summary>
+
+웹을 읽을 수 있는 AI에게 [안내문 한 파일](AI.md)을 주세요. 저장은 하지 못하고 주소를 찾아 줍니다.
+
+> https://raw.githubusercontent.com/azucatoku/aaf-anime-visuals/main/AI.md 를 읽고 위국일기의 공식 세로 포스터를 찾아 줘.
+
+</details>
+
+## 첫 사용
+
+새 대화를 열고 아래 문장을 복사해 내용만 바꾸세요. Codex에서는 `$anime-official-visuals`, Claude Code에서는 `/anime-official-visuals`로 시작합니다. 플러그인으로 설치했다면 `/aaf-anime-visuals:anime-official-visuals`입니다.
+
+> $anime-official-visuals 2026년 1분기 위국일기와 그노시아의 공식 포스터를 찾아서 내 문서의 posters 폴더에 저장해 줘.
+
+## 이렇게 요청할 수 있습니다
+
+- **한 분기 전부**: "2026년 1분기 이 작품들의 포스터를 한 장씩 골라 줘: …"
+- **직접 고르기**: "후보만 모아서 모음 사진을 보여 줘. 번호는 내가 고를게."
+- **더 찾기**: "이 작품은 마음에 드는 게 없어. 공식 X 사진을 더 보여 줘."
+- **여러 장**: "티저와 본 포스터를 둘 다 저장해 줘."
+
+## 막혔을 때
+
+| 이런 안내가 나오면 | 이렇게 하세요 |
+|---|---|
+| **X에 로그인하지 않아** | Ego 창에서 X에 로그인한 뒤 같은 요청을 다시 하세요. |
+| **X가 검색을 잠시 막았습니다** | 짧은 시간에 많이 찾은 것입니다. 15분쯤 뒤에 다시 요청하면 남은 작품만 찾습니다. |
+| **이름을 찾지 못했습니다** | 일본어 원제나 공식 사이트 주소를 함께 알려 주세요. |
+| **이름이 같은 다른 작품이 있습니다** | 분기마다 작업 폴더를 나누세요. |
+| **제목 로고가 없는, 작은 그림입니다** | 더 찾을 때까지 저장을 미룬 것입니다. 그래도 저장하려면 그렇게 말하세요. |
+
+## 알아두세요
+
+- 공개된 그림이라고 마음대로 써도 된다는 뜻은 아닙니다. 이용 허락은 따로 확인하세요.
+- X에서 자동으로 많이 찾으면 계정이 잠시 제한될 수 있습니다. 작품마다 한 번만 찾고 사이에 쉽니다.
+- 2000년대 작품은 당시 공식 사이트가 닫힌 경우가 많아 큰 포스터를 찾지 못할 수 있습니다.
+
+## 참고 자료
+
+- [2026년 여름 수집 결과](examples/2026Q3/README.md): 86편, 공식 이미지 링크 196개
+- [위국일기 설계](docs/설계와-위국일기.md) · [신작 검증](docs/신작-검증.md) · [구작 검증](docs/구작-검증.md): 처음 만들 때의 조사 기록입니다. 지금의 명령과 다릅니다.
+
+---
+
+개발 방법은 [CONTRIBUTING.md](CONTRIBUTING.md)에 있습니다. 그림은 저장소에 넣지 않습니다. 애니 제작사, X, Ego Lite의 공식 제품이 아닙니다.
