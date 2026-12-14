@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env*
+.DS_Store
+Thumbs.db
+*.log
+examples/2026Q3/images/
+examples/2026Q3/preview/
+*.zip
