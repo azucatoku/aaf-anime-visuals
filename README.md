@@ -107,4 +107,9 @@ npx skills add azucatoku/aaf-anime-visuals
 
 ---
 
-개발 방법은 [CONTRIBUTING.md](CONTRIBUTING.md)에 있습니다. 그림은 저장소에 넣지 않습니다. 애니 제작사, X, Ego Lite의 공식 제품이 아닙니다.
+개발 방법은 [CONTRIBUTING.md](CONTRIBUTING.md)에 있습니다. 코드와 안내문은 [MIT 라이선스](LICENSE)로 배포합니다. 다음은 여기에 들어가지 않습니다.
+
+- **찾은 그림**: 권리는 각 제작사와 배급사에 있습니다. 저장소에는 그림을 넣지 않습니다.
+- **`examples/`의 작품 이름과 번호**: a.a.f 애니 목록에서 가져왔으며 [그 출처와 이용 조건](https://github.com/azucatoku/aaf-anime-data/blob/main/SOURCES.md)을 따릅니다.
+
+애니 제작사, X, Ego Lite의 공식 제품이 아닙니다.
