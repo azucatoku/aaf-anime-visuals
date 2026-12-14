@@ -1,4 +1,4 @@
-# a.a.f Anime Visuals
+# A.A.F Anime Visuals
 
 **한국어** · [English](README.en.md)
 
