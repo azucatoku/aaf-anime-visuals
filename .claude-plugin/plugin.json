@@ -1,0 +1,7 @@
+{
+  "name": "aaf-anime-visuals",
+  "version": "2.0.0",
+  "description": "일본 애니의 공식 세로 포스터와 키비주얼을 제목만으로 찾아 출처와 함께 저장하는 스킬",
+  "author": { "name": "azucatoku" },
+  "keywords": ["anime", "key visual", "poster", "ego-lite"]
+}
