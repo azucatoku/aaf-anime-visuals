@@ -21,8 +21,11 @@
 ```sh
 python -m pip install -r requirements.txt
 python -B validation/anime-official-visuals/test_probe.py
-python anime-official-visuals/scripts/probe_images.py --page --match "kv|visual|poster" https://ikoku-anime.com/
+python anime-official-visuals/scripts/probe_images.py --page --match "154_main" "https://www.sunrise-inc.co.jp/work/detail.php?cid=154"
+python anime-official-visuals/scripts/probe_images.py "https://ikoku-anime.com/wp/wp-content/themes/ikoku_v1/assets/webp/common/index/img_kv-2.webp"
 ```
+
+첫 명령은 의존성을 설치하고 두 번째 명령은 오프라인 검사를 실행합니다. 나머지 두 예시는 선라이즈의 플라네테스 포스터 경로를 찾고 위국일기 WebP 파일을 검사합니다. 2026년 12월 14일 검증에서 위국일기 홈페이지는 Python 요청에 HTTP 403을 반환했지만 이미지 직접 링크는 1695×2397로 열렸습니다. 페이지 접근에 실패하면 사용 가능한 브라우저에서 공개 근거를 확인하세요.
 
 [브라우저 모듈](anime-official-visuals/scripts/inspect_page.mjs)은 Ego 등에서 제공하는 page 객체를 사용합니다. [실행 예시](anime-official-visuals/references/ego.md)와 [실사이트 검사](validation/anime-official-visuals/live_checks.mjs)를 참고하세요. 스킬의 입력 문서를 수정한 뒤 `python tools/build_guide.py`로 통합 문서를 갱신합니다.
 
