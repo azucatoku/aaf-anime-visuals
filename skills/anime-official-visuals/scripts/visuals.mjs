@@ -77,8 +77,12 @@ async function lookup(work, quarter) {
       }
     id = found[0].id
   }
-  const row = JSON.parse(await read(`index/works/${id.slice(3, 6)}.json`))[id]
+  const find = async (key) => JSON.parse(await read(`index/works/${key.slice(3, 6)}.json`))[key]
+  let row = await find(id)
+  // Merged works keep their old number, which points to the current one.
+  if (row?.redirect) row = await find((id = row.redirect))
   check(row, '없는 작품 번호입니다: ' + id)
+  check(!row.excluded, '목록에서 뺀 작품입니다: ' + id)
   const site = (row.sources?.work || []).find((u) => !RECORDS.test(u))
   // A site that now belongs to a newer season shows that season's picture first.
   const series = JSON.parse(await read(`index/series/${row.series_id.slice(3, 5)}.json`))[row.series_id] || []
