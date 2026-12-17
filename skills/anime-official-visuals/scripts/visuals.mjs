@@ -4,7 +4,7 @@
  * "save" stores the numbers someone picked after looking at that sheet.
  */
 import { createHash, randomUUID } from 'node:crypto'
-import { mkdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises'
+import { mkdir, readdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
 import { inspectPage } from './inspect_page.mjs'
 
@@ -547,6 +547,8 @@ async function alone(lock, work) {
 }
 async function write(input, folder, photos, canvas) {
   const log = (await json(join(photos, 'sources.json'))) || []
+  const taken = new Set([...(await readdir(photos)), ...log.flatMap((r) => [r.file, r.original])]
+    .filter(Boolean).map((file) => file.replace(/\.[^.]+$/, '').normalize('NFC').toLowerCase()))
   const done = [], refused = []
   for (const [title, picks] of Object.entries(input.pick)) {
     const found = await json(join(folder, 'visuals', plain(title) + '.json'))
@@ -562,9 +564,13 @@ async function write(input, folder, photos, canvas) {
       }
       const data = await readFile(join(folder, 'visuals', it.file))
       const type = data.toString('latin1', 0, 12)
-      const ext = type.startsWith('\x89PNG') ? 'png' : type.includes('WEBP') ? 'webp' : type.includes('ftyp') ? 'avif' : 'jpg'
-      const name = plain(title) + (n ? '_' + (n + 1) : '')
-      await writeFile(join(photos, name + '.' + ext), data)
+      const ext = type.startsWith('GIF8') ? 'gif' : type.startsWith('\x89PNG') ? 'png' : type.includes('WEBP') ? 'webp' : type.includes('ftyp') ? 'avif' : 'jpg'
+      let seq = n + 1
+      const stem = plain(title)
+      let name = stem + (seq === 1 ? '' : '_' + seq)
+      while (taken.has(name.normalize('NFC').toLowerCase())) name = stem + '_' + ++seq
+      taken.add(name.normalize('NFC').toLowerCase())
+      let converted
       if (ext !== 'webp') {
         const b64 = await canvas.evaluate(async (b64) => {
           const bmp = await createImageBitmap(await (await fetch('data:image/any;base64,' + b64)).blob())
@@ -574,11 +580,12 @@ async function write(input, folder, photos, canvas) {
           c.getContext('2d').drawImage(bmp, 0, 0)
           return c.toDataURL('image/webp', 0.86).split(',')[1]
         }, data.toString('base64'))
-        await writeFile(join(photos, name + '.webp'), Buffer.from(b64, 'base64'))
+        converted = Buffer.from(b64, 'base64')
       }
+      await writeFile(join(photos, name + '.' + ext), data, { flag: 'wx' })
+      if (converted) await writeFile(join(photos, name + '.webp'), converted, { flag: 'wx' })
       const row = { file: name + '.webp', original: name + '.' + ext, work: title, logo: pick.logo, width: it.width, height: it.height, page: it.page, url: it.url, sha256: it.sha256, saved: new Date().toISOString().slice(0, 10) }
-      const at = log.findIndex((x) => x.file === row.file)
-      at < 0 ? log.push(row) : (log[at] = row)
+      log.push(row)
       await keep(join(photos, 'sources.json'), log)
       done.push({ work: title, file: join(photos, row.file).replaceAll('\\', '/'), size: `${it.width}×${it.height}`, logo: pick.logo, page: it.page })
     }
